@@ -1,0 +1,80 @@
+﻿@* @model List<BulkUploadAndExportWithHelpOfExcell.Models.ClientModel>
+@{
+    ViewBag.Title = "Client List";
+}
+
+<h2 class="text-center">Client List</h2>
+
+<table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+    <thead style="background-color: #f2f2f2;">
+        <tr>
+            <th style="border: 1px solid #ccc; padding: 8px;">ID</th>
+            <th style="border: 1px solid #ccc; padding: 8px;">Name</th>
+            <th style="border: 1px solid #ccc; padding: 8px;">Email</th>
+            <th style="border: 1px solid #ccc; padding: 8px;">Phone</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var client in Model)
+        {
+            <tr>
+                <td style="border: 1px solid #ccc; padding: 8px;">@client.Id</td>
+                <td style="border: 1px solid #ccc; padding: 8px;">@client.Name</td>
+                <td style="border: 1px solid #ccc; padding: 8px;">@client.Email</td>
+                <td style="border: 1px solid #ccc; padding: 8px;">@client.Phone</td>
+            </tr>
+        }
+    </tbody>
+</table>
+ *@
+
+@model List<BulkUploadAndExportWithHelpOfExcell.Models.ClientModel>
+@{
+    ViewBag.Title = "Client List";
+    var currentPage = (int)ViewBag.PageNumber;
+    var totalPages = (int)ViewBag.TotalPages;
+}
+
+<h2 class="text-center">Client List</h2>
+<!-- Create Client Button -->
+<div class="mb-3 text-end">
+    <a href="@Url.Action("Create", "Client")" class="btn btn-primary">
+        <i class="bi bi-plus-circle"></i> Add Client
+    </a>
+</div>
+
+<table class="table table-bordered table-striped table-hover mt-3">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var client in Model)
+        {
+            <tr>
+                <td>@client.Id</td>
+                <td>@client.Name</td>
+                <td>@client.Email</td>
+                <td>@client.Phone</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (totalPages > 1)
+{
+    <nav>
+        <ul class="pagination justify-content-center">
+            @for (int i = 1; i <= totalPages; i++)
+            {
+                <li class="page-item @(i == currentPage ? "active" : "")">
+                    <a class="page-link" href="@Url.Action("Index", new { pageNumber = i })">@i</a>
+                </li>
+            }
+        </ul>
+    </nav>
+}
